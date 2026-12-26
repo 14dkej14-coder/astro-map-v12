@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0b0e17;
+  font-family: var(--font-sans);
+}
+
+/* Custom Leaflet dark instrument integration */
+.leaflet-container {
+  background: #0f172a;
+  font-family: var(--font-sans);
+  cursor: crosshair;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(11, 14, 23, 0.78);
+  color: #94a3b8;
+  font-size: 10px;
+  backdrop-filter: blur(4px);
+  border-top-left-radius: 4px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: #cbd5e1;
+}
+
+.leaflet-container .leaflet-control-zoom {
+  border: 1px solid #334155;
+  box-shadow: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.leaflet-container .leaflet-control-zoom a {
+  background-color: rgba(17, 22, 36, 0.92);
+  color: #e2e8f0;
+  border-bottom: 1px solid #334155;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  font-size: 16px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.leaflet-container .leaflet-control-zoom a:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.leaflet-container .leaflet-control-zoom a:last-child {
+  border-bottom: none;
+}
+
+/* Permanent directional ray labels on map */
+.astro-dir-label {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.astro-dir-label.sun {
+  background: rgba(217, 119, 6, 0.94);
+}
+
+.astro-dir-label.moon {
+  background: rgba(220, 38, 38, 0.94);
+}
+
+.astro-dir-label.mw {
+  background: rgba(124, 58, 237, 0.94);
+}
+
+.astro-dir-label.mw-below {
+  background: rgba(76, 29, 149, 0.86);
+  border-style: dashed;
+}
+
+.astro-dir-label.polaris {
+  background: rgba(2, 132, 199, 0.94);
+}
+
+.astro-dir-label.range-ring-label {
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 5px;
+  box-shadow: none;
+}
+
+.astro-dir-label::before {
+  display: none !important;
+}
+
+/* Range slider precision styling */
+input[type="range"].astro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #1e293b;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].astro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: 2px solid #0b0e17;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].astro-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].astro-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #a78bfa;
+  border: 2px solid #0b0e17;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].astro-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.55);
+}
+
+/* Custom dark scrollbar for console panel */
+.astro-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.astro-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.astro-scroll::-webkit-scrollbar-thumb {
+  background: #273248;
+  border-radius: 3px;
+}
+
+.astro-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3b4b6b;
+}
+
+/* Date picker dark calendar indicator */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}

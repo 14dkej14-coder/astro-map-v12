@@ -1,0 +1,6 @@
+{
+  "name": "통합 천문 방위각 지도",
+  "description": "위성·도로 지도 위에 일출, 일몰, 월출, 월몰, 은하수 중심, 북극성의 방위각과 고도를 실시간으로 계산하고 시각화하는 천문 관측 계획 지도입니다.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
